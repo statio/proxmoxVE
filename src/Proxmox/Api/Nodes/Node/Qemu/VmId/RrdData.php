@@ -28,7 +28,7 @@ class RrdData extends PVEPathClassBase
     /**
      * Read VM RRD statistics
      * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/rrddata
-     * @param $params array
+     * @param array $params
      * @return array|null
      */
     public function get(array $params = []): ?array

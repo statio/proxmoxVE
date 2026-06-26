@@ -10,7 +10,7 @@ use Proxmox\PVE;
 use Proxmox\API;
 
 /**
- * Class Migration
+ * Class Migrate
  * @package Proxmox\Api\Nodes\Node\Qemu\VmId
  */
 class Migrate extends PVEPathClassBase
@@ -28,17 +28,18 @@ class Migrate extends PVEPathClassBase
     /**
      * Get preconditions for migration.
      * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/migrate
+     * @param array $params
      * @return array|null
      */
-    public function get(): ?array
+    public function get(array $params = []): ?array
     {
-        return $this->getPve()->getApi()->get($this->getPathAdditional());
+        return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
 
     /**
-     * Migrate the container to another node. Creates a new migration task.
+     * Migrate the virtual machine to another node. Creates a new migration task.
      * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/migrate
-     * @param $params array
+     * @param array $params
      * @return array|null
      */
     public function post(array $params = []): ?array
