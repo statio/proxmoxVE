@@ -128,8 +128,8 @@ class VmId extends PVEPathClassBase
     }
 
     /**
-     * Migrate the container to another node. Creates a new migration task.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/Qemu/{vmid}/migration
+     * Migrate the virtual machine to another node. Creates a new migration task.
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/migrate
      * @return Migrate
      */
     public function migrate(): Migrate
