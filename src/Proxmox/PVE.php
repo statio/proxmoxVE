@@ -17,6 +17,7 @@ use Proxmox\Api\Pools;
 use Proxmox\Api\Storage;
 use Proxmox\Api\Version;
 use Proxmox\Helper\ApiPVE;
+use Proxmox\Helper\HasRequestOptions;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 
@@ -26,6 +27,7 @@ use Psr\Log\LogLevel;
  */
 class PVE
 {
+    use HasRequestOptions;
 
     /**
      * @var Client
@@ -85,8 +87,10 @@ class PVE
      *        ProxmoxApiException (carrying the HTTP status + response body)
      *        instead of returning null. Defaults to false for backwards
      *        compatibility.
+     * @param array<string, mixed> $requestOptions Guzzle request options applied
+     *        to every API call, including login, overriding legacy defaults.
      */
-    public function __construct(string $hostname, string $username, string $password, int $port = 8006, string $authType = "pam", bool $debug = false, bool $lazyLogin = false, Client|null $httpClient = null, ?LoggerInterface $logger = null, bool $throwOnError = false)
+    public function __construct(string $hostname, string $username, string $password, int $port = 8006, string $authType = "pam", bool $debug = false, bool $lazyLogin = false, Client|null $httpClient = null, ?LoggerInterface $logger = null, bool $throwOnError = false, array $requestOptions = [])
     {
         $this->setHostname($hostname); //Save hostname in class variable
         $this->setUsername($username); //Save username in class variable
@@ -94,6 +98,7 @@ class PVE
         $this->setPort($port); //Save port in class variable
         $this->setAuthType($authType); //Save auth type in class variable
         $this->setDebug($debug); //Save the debug boolean variable
+        $this->setRequestOptions($requestOptions);
         $this->logger = $logger; //Optional PSR-3 logger
         $this->throwOnError = $throwOnError; //Opt-in: throw instead of returning null
         $this->setApiURL('https://' . $this->getHostname() . ':' . $this->getPort() . '/api2/json/'); //Create the basic api url

@@ -121,6 +121,65 @@ print_r($proxmox->nodes()->get());
 ```
 
 ---
+### HTTP request options
+
+Both `API` (token authentication) and `PVE` (ticket authentication) accept a
+trailing `requestOptions` array. Configure transport behavior without importing
+Guzzle or replacing the client's logging middleware:
+
+```php
+$requestOptions = [
+    'verify' => true,           // System CA trust, or a path to a CA bundle
+    'allow_redirects' => false,
+    'proxy' => '',             // Disable environment-configured proxies
+    'debug' => false,
+    'connect_timeout' => 10,   // Seconds
+    'timeout' => 30,           // Seconds for the complete request
+];
+
+$proxmox = new \Proxmox\API(
+    'pve.example.com', 'USER@REALM!TOKENID', 'token-secret',
+    throwOnError: true,
+    requestOptions: $requestOptions,
+);
+
+$proxmox = new \Proxmox\PVE(
+    'pve.example.com', 'username', 'password',
+    throwOnError: true,
+    requestOptions: $requestOptions,
+);
+```
+
+Options apply to every GET, POST, PUT and DELETE, including PVE's initial login
+and later logins. Supply them in the constructor to configure the initial login;
+for lazy login, they can also be set before calling `login()`.
+
+```php
+$proxmox->setRequestOptions($requestOptions);
+// The setter replaces the previous array. To change just one option:
+$proxmox->setRequestOptions(array_replace($proxmox->getRequestOptions(), [
+    'timeout' => 60,
+]));
+```
+
+Changes take effect on existing endpoint objects and preserve an injected HTTP
+client and its middleware. Explicit options override the library's legacy
+transport defaults and the injected client's defaults. Omitting them preserves
+the existing behavior, including `verify => false`; enabling verification on
+an injected Guzzle client alone still does not override that legacy default.
+An explicit `debug => false` overrides the constructor's debug flag for transport
+output without disabling PSR-3 logging or changing exception handling.
+
+The array configures transport options. Client configuration (`handler`,
+`base_uri`), authentication (`auth`, `headers`, `cookies`) and API parameters
+(`query`, `json`, `body`, `form_params`, `multipart`) are rejected with
+`InvalidArgumentException`. Pass API parameters to the endpoint method and use
+the existing `httpClient` argument for custom handlers.
+
+See [Guzzle's request options](https://docs.guzzlephp.org/en/stable/request-options.html)
+for option types and handler support (`connect_timeout` requires cURL).
+
+---
 ### Example for custom http client
 
 ```php
@@ -190,3 +249,9 @@ print_r($proxmox->nodes()->qemu()->get());
 [ProxmoxVE API]:http://pve.proxmox.com/wiki/Proxmox_VE_API
 [Proxmox wiki]:http://pve.proxmox.com/wiki
 [Composer]:https://getcomposer.org/
+
+## Tests
+
+Run `composer install` followed by `composer test`. The regression suite uses
+mock HTTP handlers and temporary loopback TLS servers; it needs PHP's cURL and
+OpenSSL extensions and `proc_open`, but no Proxmox server or credentials.

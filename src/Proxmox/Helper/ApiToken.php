@@ -49,15 +49,13 @@ class ApiToken
     public function get(string $path, array $params = []): ?array
     {
         try {
-            return $this->getBody($this->API->getHttpClient()->request('GET', $this->API->getApiURL() . $path, [
-                'verify' => false,
-                'debug' => $this->API->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->API->getHttpClient()->request('GET', $this->API->getApiURL() . $path, $this->API->buildRequestOptions([
                 'headers' => array_merge($this->defaultHeaders, [
                     'Authorization' => 'PVEAPIToken=' . $this->API->getUser() . '=' . $this->API->getSecret(),
                 ]),
                 'query' => $params,
                 'exceptions' => false,
-            ]));
+            ])));
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'GET', $path);
         }
@@ -83,16 +81,14 @@ class ApiToken
     public function post(string $path, array $params = []): ?array
     {
         try {
-            return $this->getBody($this->API->getHttpClient()->request('POST', $this->API->getApiURL() . $path, [
-                'verify' => false,
-                'debug' => $this->API->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->API->getHttpClient()->request('POST', $this->API->getApiURL() . $path, $this->API->buildRequestOptions([
                 'headers' => array_merge($this->defaultHeaders, [
                     'Authorization' => 'PVEAPIToken=' . $this->API->getUser() . '=' . $this->API->getSecret(),
                     'Content-Type' => (count($params) > 0) ? 'application/json' : null,
                 ]),
                 'exceptions' => false,
                 'json' => (count($params) > 0) ? $params : null,
-            ]));
+            ])));
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'POST', $path);
         }
@@ -108,16 +104,14 @@ class ApiToken
     public function put(string $path, array $params = []): ?array
     {
         try {
-            return $this->getBody($this->API->getHttpClient()->request('PUT', $this->API->getApiURL() . $path, [
-                'verify' => false,
-                'debug' => $this->API->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->API->getHttpClient()->request('PUT', $this->API->getApiURL() . $path, $this->API->buildRequestOptions([
                 'headers' => array_merge($this->defaultHeaders, [
                     'Authorization' => 'PVEAPIToken=' . $this->API->getUser() . '=' . $this->API->getSecret(),
                     'Content-Type' => (count($params) > 0) ? 'application/json' : null,
                 ]),
                 'exceptions' => false,
                 'json' => (count($params) > 0) ? $params : null,
-            ]));
+            ])));
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'PUT', $path);
         }
@@ -133,16 +127,14 @@ class ApiToken
     public function delete(string $path, array $params = []): ?array
     {
         try {
-            return $this->getBody($this->API->getHttpClient()->request('DELETE', $this->API->getApiURL() . $path, [
-                'verify' => false,
-                'debug' => $this->API->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->API->getHttpClient()->request('DELETE', $this->API->getApiURL() . $path, $this->API->buildRequestOptions([
                 'headers' => array_merge($this->defaultHeaders, [
                     'Authorization' => 'PVEAPIToken=' . $this->API->getUser() . '=' . $this->API->getSecret(),
                     'Content-Type' => (count($params) > 0) ? 'application/json' : null,
                 ]),
                 'exceptions' => false,
                 'query' => (count($params) > 0) ? $params : null,
-            ]));
+            ])));
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'DELETE', $path);
         }

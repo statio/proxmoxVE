@@ -14,11 +14,13 @@ use Proxmox\Api\Pools;
 use Proxmox\Api\Storage;
 use Proxmox\Api\Version;
 use Proxmox\Helper\ApiToken;
+use Proxmox\Helper\HasRequestOptions;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 
 class API
 {
+    use HasRequestOptions;
 
     /**
      * @var Client
@@ -76,14 +78,17 @@ class API
      *        ProxmoxApiException (carrying the HTTP status + response body)
      *        instead of returning null. Defaults to false for backwards
      *        compatibility.
+     * @param array<string, mixed> $requestOptions Guzzle request options applied
+     *        to every API call, overriding the legacy transport defaults.
      */
-    public function __construct(string $hostname, string $user, string $secret, int $port = 8006, bool $debug = false, Client|null $httpClient = null, ?LoggerInterface $logger = null, bool $throwOnError = false)
+    public function __construct(string $hostname, string $user, string $secret, int $port = 8006, bool $debug = false, Client|null $httpClient = null, ?LoggerInterface $logger = null, bool $throwOnError = false, array $requestOptions = [])
     {
         $this->setHostname($hostname); //Save hostname in class variable
         $this->setUser($user); //Save user in class variable
         $this->setSecret($secret); //Save secret in class variable
         $this->setPort($port); //Save port in class variable
         $this->setDebug($debug); //Save the debug boolean variable
+        $this->setRequestOptions($requestOptions);
         $this->logger = $logger; //Optional PSR-3 logger
         $this->throwOnError = $throwOnError; //Opt-in: throw instead of returning null
         $this->setApiURL('https://' . $this->getHostname() . ':' . $this->getPort() . '/api2/json/'); //Create the basic api url

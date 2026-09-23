@@ -50,16 +50,14 @@ class ApiPVE
     public function get(string $path, array $params = []): ?array
     {
         try {
-            return $this->getBody($this->PVE->getHttpClient()->request('GET', $this->PVE->getApiURL() . $path, [
-                'verify' => false,
-                'debug' => $this->PVE->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->PVE->getHttpClient()->request('GET', $this->PVE->getApiURL() . $path, $this->PVE->buildRequestOptions([
                 'headers' => array_merge($this->defaultHeaders, [
                     'CSRFPreventionToken' => $this->PVE->getCSRFPreventionToken()
                 ]),
                 'query' => $params,
                 'exceptions' => false,
                 'cookies' => $this->PVE->getCookie(),
-            ]));
+            ])));
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'GET', $path);
         }
@@ -85,9 +83,7 @@ class ApiPVE
     public function post(string $path, array $params = []): ?array
     {
         try {
-            return $this->getBody($this->PVE->getHttpClient()->request('POST', $this->PVE->getApiURL() . $path, [
-                'verify' => false,
-                'debug' => $this->PVE->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->PVE->getHttpClient()->request('POST', $this->PVE->getApiURL() . $path, $this->PVE->buildRequestOptions([
                 'headers' => array_merge($this->defaultHeaders, [
                     'CSRFPreventionToken' => $this->PVE->getCSRFPreventionToken(),
                     'Content-Type' => (count($params) > 0) ? 'application/json' : null,
@@ -95,7 +91,7 @@ class ApiPVE
                 'exceptions' => false,
                 'cookies' => $this->PVE->getCookie(),
                 'json' => (count($params) > 0) ? $params : null,
-            ]));
+            ])));
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'POST', $path);
         }
@@ -111,9 +107,7 @@ class ApiPVE
     public function put(string $path, array $params = []): ?array
     {
         try {
-            return $this->getBody($this->PVE->getHttpClient()->request('PUT', $this->PVE->getApiURL() . $path, [
-                'verify' => false,
-                'debug' => $this->PVE->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->PVE->getHttpClient()->request('PUT', $this->PVE->getApiURL() . $path, $this->PVE->buildRequestOptions([
                 'headers' => array_merge($this->defaultHeaders, [
                     'CSRFPreventionToken' => $this->PVE->getCSRFPreventionToken(),
                     'Content-Type' => (count($params) > 0) ? 'application/json' : null,
@@ -121,7 +115,7 @@ class ApiPVE
                 'exceptions' => false,
                 'cookies' => $this->PVE->getCookie(),
                 'json' => (count($params) > 0) ? $params : null,
-            ]));
+            ])));
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'PUT', $path);
         }
@@ -137,9 +131,7 @@ class ApiPVE
     public function delete(string $path, array $params = []): ?array
     {
         try {
-            return $this->getBody($this->PVE->getHttpClient()->request('DELETE', $this->PVE->getApiURL() . $path, [
-                'verify' => false,
-                'debug' => $this->PVE->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->PVE->getHttpClient()->request('DELETE', $this->PVE->getApiURL() . $path, $this->PVE->buildRequestOptions([
                 'headers' => array_merge($this->defaultHeaders, [
                     'CSRFPreventionToken' => $this->PVE->getCSRFPreventionToken(),
                     'Content-Type' => (count($params) > 0) ? 'application/json' : null,
@@ -147,7 +139,7 @@ class ApiPVE
                 'exceptions' => false,
                 'cookies' => $this->PVE->getCookie(),
                 'query' => (count($params) > 0) ? $params : null,
-            ]));
+            ])));
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'DELETE', $path);
         }
@@ -172,16 +164,14 @@ class ApiPVE
     public function getCSRFToken(): ?array
     {
         try {
-            return $this->getBody($this->PVE->getHttpClient()->request('POST', $this->PVE->getApiURL() . 'access/ticket', [
-                'verify' => false,
-                'debug' => $this->PVE->getDebug() ? fopen('php://stderr', 'w') : null,
+            return $this->getBody($this->PVE->getHttpClient()->request('POST', $this->PVE->getApiURL() . 'access/ticket', $this->PVE->buildRequestOptions([
                 'headers' => $this->defaultHeaders,
                 'json' => [
                     'username' => $this->PVE->getUsername(),
                     'password' => $this->PVE->getPassword(),
                     'realm' => $this->PVE->getAuthType(),
                 ],
-            ]))['data'];
+            ])))['data'];
         } catch (GuzzleException $exception) {
             return $this->handleRequestException($exception, 'POST', 'access/ticket');
         }
