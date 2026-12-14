@@ -6,7 +6,6 @@
 namespace Proxmox\Api\Nodes\Node;
 
 use Proxmox\Api\Nodes\Node\Scan\Cifs;
-use Proxmox\Api\Nodes\Node\Scan\Glusterfs;
 use Proxmox\Api\Nodes\Node\Scan\Iscsi;
 use Proxmox\Api\Nodes\Node\Scan\Lvm;
 use Proxmox\Api\Nodes\Node\Scan\Lvmthin;
@@ -41,16 +40,6 @@ class Scan extends PVEPathClassBase
     public function cifs(): Cifs
     {
         return new Cifs($this->getPve(), $this->getPathAdditional());
-    }
-
-    /**
-     * Scan remote GlusterFS server.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/glusterfs
-     * @return Glusterfs
-     */
-    public function glusterfs(): Glusterfs
-    {
-        return new Glusterfs($this->getPve(), $this->getPathAdditional());
     }
 
     /**
