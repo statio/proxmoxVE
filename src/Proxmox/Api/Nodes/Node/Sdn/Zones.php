@@ -5,7 +5,7 @@
 
 namespace Proxmox\Api\Nodes\Node\Sdn;
 
-use Proxmox\Api\Cluster\Sdn\Zones\Zone;
+use Proxmox\Api\Nodes\Node\Sdn\Zones\Zone;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
@@ -27,8 +27,8 @@ class Zones extends PVEPathClassBase
     }
 
     /**
-     * Index of available pci methods
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/hardware/pci/{pciid}
+     * SDN zone index on this node. GET only; content is a child.
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/zones/{zone}
      * @param string $zone
      * @return Zone
      */
