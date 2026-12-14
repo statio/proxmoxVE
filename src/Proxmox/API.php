@@ -17,6 +17,7 @@ use Proxmox\Helper\ApiToken;
 use Proxmox\Helper\HasRequestOptions;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
+use Proxmox\Api\Plugins;
 
 class API
 {
@@ -341,6 +342,20 @@ class API
     public function version(): Version
     {
         return new Version($this, "");
+    }
+
+
+    /**
+     * Directory index.
+     *
+     * Path `/plugins`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/plugins
+     * @return Plugins
+     */
+    public function plugins(): Plugins
+    {
+        return new Plugins($this, "");
     }
 
 }

@@ -8,6 +8,7 @@ namespace Proxmox\Api\Nodes\Node\Disks;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Disks\Lvm\Name;
 
 /**
  * Class Lvm
@@ -46,4 +47,19 @@ class Lvm extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->post($this->getPathAdditional(), $params);
     }
+
+    /**
+     * Remove an LVM Volume Group. Refused if a shared storage is configured with a volume group of that name.
+     *
+     * Path `/nodes/{node}/disks/lvm/{name}`
+     *
+     * @param string $name Path parameter `{name}`.
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/lvm/{name}
+     * @return Name
+     */
+    public function name(string $name): Name
+    {
+        return new Name($this->getPve(), $this->getPathAdditional() . $name . '/');
+    }
+
 }

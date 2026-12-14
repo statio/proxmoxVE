@@ -9,6 +9,8 @@ use Proxmox\Api\Cluster\Sdn\VNets\VNet\Subnets;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Cluster\Sdn\VNets\VNet\Firewall;
+use Proxmox\Api\Cluster\Sdn\VNets\VNet\Ips;
 
 /**
  * Class Vnet
@@ -68,4 +70,31 @@ class VNet extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->delete($this->getPathAdditional());
     }
+
+    /**
+     * Directory index.
+     *
+     * Path `/cluster/sdn/vnets/{vnet}/firewall`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/firewall
+     * @return Firewall
+     */
+    public function firewall(): Firewall
+    {
+        return new Firewall($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Delete IP Mappings in a VNet
+     *
+     * Path `/cluster/sdn/vnets/{vnet}/ips`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/vnets/{vnet}/ips
+     * @return Ips
+     */
+    public function ips(): Ips
+    {
+        return new Ips($this->getPve(), $this->getPathAdditional());
+    }
+
 }

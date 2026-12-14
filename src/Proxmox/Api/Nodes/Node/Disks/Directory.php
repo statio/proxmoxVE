@@ -8,6 +8,7 @@ namespace Proxmox\Api\Nodes\Node\Disks;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Disks\Directory\Name;
 
 /**
  * Class Directory
@@ -46,4 +47,19 @@ class Directory extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->post($this->getPathAdditional(), $params);
     }
+
+    /**
+     * Unmounts the storage and removes the mount unit.
+     *
+     * Path `/nodes/{node}/disks/directory/{name}`
+     *
+     * @param string $name Path parameter `{name}`.
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/directory/{name}
+     * @return Name
+     */
+    public function name(string $name): Name
+    {
+        return new Name($this->getPve(), $this->getPathAdditional() . $name . '/');
+    }
+
 }

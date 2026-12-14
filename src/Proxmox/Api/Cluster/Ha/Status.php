@@ -10,6 +10,8 @@ use Proxmox\Api\Cluster\Ha\Status\ManagerStatus;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Cluster\Ha\Status\DisarmHa;
+use Proxmox\Api\Cluster\Ha\Status\ArmHa;
 
 /**
  * Class Status
@@ -56,6 +58,33 @@ class Status extends PVEPathClassBase
     public function get(array $params = []): ?array
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
+    }
+
+
+    /**
+     * Request disarming the HA stack, releasing all watchdogs cluster-wide.
+     *
+     * Path `/cluster/ha/status/disarm-ha`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/status/disarm-ha
+     * @return DisarmHa
+     */
+    public function disarmHa(): DisarmHa
+    {
+        return new DisarmHa($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Request re-arming the HA stack after it was disarmed.
+     *
+     * Path `/cluster/ha/status/arm-ha`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/status/arm-ha
+     * @return ArmHa
+     */
+    public function armHa(): ArmHa
+    {
+        return new ArmHa($this->getPve(), $this->getPathAdditional());
     }
 
 }

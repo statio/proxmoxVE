@@ -22,6 +22,10 @@ use Proxmox\Api\Nodes\Node\Ceph\Stop;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Ceph\Cfg;
+use Proxmox\Api\Nodes\Node\Ceph\Releases;
+use Proxmox\Api\Nodes\Node\Ceph\RestartBulk;
+use Proxmox\Api\Nodes\Node\Ceph\CmdSafety;
 
 /**
  * Class Ceph
@@ -188,6 +192,59 @@ class Ceph extends PVEPathClassBase
     public function get(array $params = []): ?array
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
+    }
+
+
+    /**
+     * Directory index.
+     *
+     * Path `/nodes/{node}/ceph/cfg`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/cfg
+     * @return Cfg
+     */
+    public function cfg(): Cfg
+    {
+        return new Cfg($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * List all known Ceph releases, marking which ones can be installed on this node.
+     *
+     * Path `/nodes/{node}/ceph/releases`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/releases
+     * @return Releases
+     */
+    public function releases(): Releases
+    {
+        return new Releases($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Rolling restart of all Ceph OSDs on this node. Each OSD is restarted only after Ceph reports the previous one is back up and the next one is safe to stop. For non-OSD Ceph daemons, use the cluster-wide endpoint at /cluster/ceph/restart-bulk. The 'noout' flag is applied only to the OSDs targeted by this run, so unrelated OSDs on other nodes that fail during the restart window still get out-marked normally. Aborting the resulting task (for example via 'pvesh task stop') triggers a SIGTERM handler that unsets the per-OSD 'noout' if this endpoint set it. Per-daemon progress is checkpointed in Ceph's config-key store ('pve/ceph-bulk-restart/node/<node>'), so an aborted run can be resumed by re-issuing this endpoint with 'resume=1'.
+     *
+     * Path `/nodes/{node}/ceph/restart-bulk`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/restart-bulk
+     * @return RestartBulk
+     */
+    public function restartBulk(): RestartBulk
+    {
+        return new RestartBulk($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Heuristical check if it is safe to perform an action.
+     *
+     * Path `/nodes/{node}/ceph/cmd-safety`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/cmd-safety
+     * @return CmdSafety
+     */
+    public function cmdSafety(): CmdSafety
+    {
+        return new CmdSafety($this->getPve(), $this->getPathAdditional());
     }
 
 }

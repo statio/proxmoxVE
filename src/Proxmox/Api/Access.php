@@ -19,6 +19,7 @@ use Proxmox\Helper\Interfaces\PVEPathEndpointInterface;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Access\Vncticket;
 
 /**
  * Class access
@@ -148,4 +149,18 @@ class Access extends PVEPathClassBase implements PVEPathEndpointInterface
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
+
+    /**
+     * verify VNC authentication ticket.
+     *
+     * Path `/access/vncticket`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/access/vncticket
+     * @return Vncticket
+     */
+    public function vncticket(): Vncticket
+    {
+        return new Vncticket($this->getPve(), $this->getPathAdditional());
+    }
+
 }

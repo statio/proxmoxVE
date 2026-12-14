@@ -15,6 +15,7 @@ use Proxmox\Api\Nodes\Node\Scan\Zfs;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Scan\Nvmeof;
 
 /**
  * Class Scan
@@ -112,4 +113,18 @@ class Scan extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
+
+    /**
+     * List the NVMe over TCP subsystems offered to this node by a discovery controller.
+     *
+     * Path `/nodes/{node}/scan/nvmeof`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/nvmeof
+     * @return Nvmeof
+     */
+    public function nvmeof(): Nvmeof
+    {
+        return new Nvmeof($this->getPve(), $this->getPathAdditional());
+    }
+
 }

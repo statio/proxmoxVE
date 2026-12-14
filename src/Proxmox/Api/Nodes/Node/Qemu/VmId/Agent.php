@@ -33,6 +33,10 @@ use Proxmox\Api\Nodes\Node\Qemu\VmId\Agent\SuspendRam;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Qemu\VmId\Agent\GetCpustats;
+use Proxmox\Api\Nodes\Node\Qemu\VmId\Agent\GetDisks;
+use Proxmox\Api\Nodes\Node\Qemu\VmId\Agent\GetDiskstats;
+use Proxmox\Api\Nodes\Node\Qemu\VmId\Agent\GetLoad;
 
 /**
  * Class Agent
@@ -321,4 +325,57 @@ class Agent extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->post($this->getPathAdditional(), $params);
     }
+
+    /**
+     * Execute get-cpustats.
+     *
+     * Path `/nodes/{node}/qemu/{vmid}/agent/get-cpustats`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-cpustats
+     * @return GetCpustats
+     */
+    public function getCpustats(): GetCpustats
+    {
+        return new GetCpustats($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Execute get-disks.
+     *
+     * Path `/nodes/{node}/qemu/{vmid}/agent/get-disks`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-disks
+     * @return GetDisks
+     */
+    public function getDisks(): GetDisks
+    {
+        return new GetDisks($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Execute get-diskstats.
+     *
+     * Path `/nodes/{node}/qemu/{vmid}/agent/get-diskstats`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-diskstats
+     * @return GetDiskstats
+     */
+    public function getDiskstats(): GetDiskstats
+    {
+        return new GetDiskstats($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Execute get-load.
+     *
+     * Path `/nodes/{node}/qemu/{vmid}/agent/get-load`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/agent/get-load
+     * @return GetLoad
+     */
+    public function getLoad(): GetLoad
+    {
+        return new GetLoad($this->getPve(), $this->getPathAdditional());
+    }
+
 }

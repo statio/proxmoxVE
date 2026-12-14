@@ -24,6 +24,13 @@ use Proxmox\Api\Cluster\Tasks;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Cluster\Notifications;
+use Proxmox\Api\Cluster\Qemu;
+use Proxmox\Api\Cluster\Multipath;
+use Proxmox\Api\Cluster\San;
+use Proxmox\Api\Cluster\Jobs;
+use Proxmox\Api\Cluster\Mapping;
+use Proxmox\Api\Cluster\BulkAction;
 
 /**
  * Class Cluster
@@ -211,6 +218,98 @@ class Cluster extends PVEPathClassBase
     public function get(array $params = []): ?array
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
+    }
+
+
+    /**
+     * Index for notification-related API endpoints.
+     *
+     * Path `/cluster/notifications`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/notifications
+     * @return Notifications
+     */
+    public function notifications(): Notifications
+    {
+        return new Notifications($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Cluster-wide QEMU index
+     *
+     * Path `/cluster/qemu`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu
+     * @return Qemu
+     */
+    public function qemu(): Qemu
+    {
+        return new Qemu($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Directory index.
+     *
+     * Path `/cluster/multipath`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/multipath
+     * @return Multipath
+     */
+    public function multipath(): Multipath
+    {
+        return new Multipath($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Directory index.
+     *
+     * Path `/cluster/san`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/san
+     * @return San
+     */
+    public function san(): San
+    {
+        return new San($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Index for jobs related endpoints.
+     *
+     * Path `/cluster/jobs`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/jobs
+     * @return Jobs
+     */
+    public function jobs(): Jobs
+    {
+        return new Jobs($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * List resource types.
+     *
+     * Path `/cluster/mapping`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/mapping
+     * @return Mapping
+     */
+    public function mapping(): Mapping
+    {
+        return new Mapping($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * List resource types.
+     *
+     * Path `/cluster/bulk-action`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/bulk-action
+     * @return BulkAction
+     */
+    public function bulkAction(): BulkAction
+    {
+        return new BulkAction($this->getPve(), $this->getPathAdditional());
     }
 
 }
