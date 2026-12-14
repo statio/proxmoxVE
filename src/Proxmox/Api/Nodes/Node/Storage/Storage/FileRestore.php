@@ -29,23 +29,25 @@ class FileRestore extends PVEPathClassBase
 
     /**
      * Extract a file or directory (as zip archive) from a PBS backup.
+     *
+     * Pass `volume` and base64 `filepath` in the download request parameters.
      * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/file-restore/download
-     * @param string $Download
      * @return Download
      */
-    public function download(string $Download): Download
+    public function download(): Download
     {
-        return new Download($this->getPve(), $this->getPathAdditional() . $Download . '/');
+        return new Download($this->getPve(), $this->getPathAdditional());
     }
 
     /**
      * List files and directories for single file restore under the given path.
+     *
+     * Pass `volume` and base64 `filepath` (or "/") in the list request parameters.
      * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/file-restore/list
-     * @param string $List
      * @return Lists
      */
-    public function list(string $List): Lists
+    public function list(): Lists
     {
-        return new Lists($this->getPve(), $this->getPathAdditional() . $List . '/');
+        return new Lists($this->getPve(), $this->getPathAdditional());
     }
 }
