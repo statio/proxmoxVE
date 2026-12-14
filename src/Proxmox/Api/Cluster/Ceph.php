@@ -30,14 +30,13 @@ class Ceph extends PVEPathClassBase implements PVEPathEndpointInterface
     }
 
     /**
-     * Get the status of all ceph flags
+     * Get the status of all ceph flags.
      * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/ceph/flags
-     * @param string $tokenId
      * @return Flags
      */
-    public function flags(string $tokenId): Flags
+    public function flags(): Flags
     {
-        return new Flags($this->getPve(), $this->getPathAdditional() . $tokenId . '/');
+        return new Flags($this->getPve(), $this->getPathAdditional());
     }
 
     /**
