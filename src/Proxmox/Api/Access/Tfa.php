@@ -46,14 +46,4 @@ class Tfa extends PVEPathClassBase implements PVEPathEndpointInterface
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
 
-    /**
-     * Finish a u2f challenge.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/access/tfa
-     * @param array $params
-     * @return array|null
-     */
-    public function post(array $params = []): ?array
-    {
-        return $this->getPve()->getApi()->post($this->getPathAdditional(), $params);
-    }
 }
