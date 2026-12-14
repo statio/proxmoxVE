@@ -250,6 +250,10 @@ print_r($proxmox->nodes()->qemu()->get());
 [Proxmox wiki]:http://pve.proxmox.com/wiki
 [Composer]:https://getcomposer.org/
 
+## PVE 9.3 API
+
+Methods added for Proxmox VE 9.3 are documented in [docs/api/index.md](docs/api/index.md). Each entry has the purpose, HTTP verb, path, parameters, permissions, and return data from the `pve-docs` 9.3.1 API definition. The same text is on the PHP method.
+
 ## Tests
 
 Run `composer install` followed by `composer test`. The regression suite uses
