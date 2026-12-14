@@ -45,9 +45,4 @@ class Tasks extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
-
-    public function delete(array $params = []): ?array
-    {
-        return $this->getPve()->getApi()->delete($this->getPathAdditional(), $params);
-    }
 }

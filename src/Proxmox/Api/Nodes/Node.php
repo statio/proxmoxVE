@@ -48,6 +48,12 @@ use Proxmox\Api\Nodes\Node\Wakeonlan;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\API;
 use Proxmox\PVE;
+use Proxmox\Api\Nodes\Node\San;
+use Proxmox\Api\Nodes\Node\AccessLog;
+use Proxmox\Api\Nodes\Node\QueryOciRepoTags;
+use Proxmox\Api\Nodes\Node\QueryUrlMetadata;
+use Proxmox\Api\Nodes\Node\Suspendall;
+use Proxmox\Api\Nodes\Node\Maintenance;
 
 /**
  * Class Node
@@ -474,6 +480,85 @@ class Node extends PVEPathClassBase
     public function get(array $params = []): ?array
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
+    }
+
+
+    /**
+     * Directory index.
+     *
+     * Path `/nodes/{node}/san`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/san
+     * @return San
+     */
+    public function san(): San
+    {
+        return new San($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Read a page of the API access log of pveproxy and spiceproxy, including its rotated copies, newest requests first. A page ends once enough requests matched or after reading 512 MiB of log data, also without any match, and the next page continues at its 'next-cursor'. The values of query parameters are redacted for all but root@pam.
+     *
+     * Path `/nodes/{node}/access-log`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/access-log
+     * @return AccessLog
+     */
+    public function accessLog(): AccessLog
+    {
+        return new AccessLog($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * List all tags for an OCI repository reference.
+     *
+     * Path `/nodes/{node}/query-oci-repo-tags`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/query-oci-repo-tags
+     * @return QueryOciRepoTags
+     */
+    public function queryOciRepoTags(): QueryOciRepoTags
+    {
+        return new QueryOciRepoTags($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Query metadata of an URL: file size, file name and mime type.
+     *
+     * Path `/nodes/{node}/query-url-metadata`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/query-url-metadata
+     * @return QueryUrlMetadata
+     */
+    public function queryUrlMetadata(): QueryUrlMetadata
+    {
+        return new QueryUrlMetadata($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Suspend all VMs.
+     *
+     * Path `/nodes/{node}/suspendall`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/suspendall
+     * @return Suspendall
+     */
+    public function suspendall(): Suspendall
+    {
+        return new Suspendall($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Enable or disable maintenance mode for the node. Currently, this only requests the HA node maintenance mode.
+     *
+     * Path `/nodes/{node}/maintenance`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/maintenance
+     * @return Maintenance
+     */
+    public function maintenance(): Maintenance
+    {
+        return new Maintenance($this->getPve(), $this->getPathAdditional());
     }
 
 }

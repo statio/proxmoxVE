@@ -39,7 +39,7 @@ class Vzdump extends PVEPathClassBase
 
     /**
      * Extract configuration from vzdump backup archive.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/extraconfig
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/vzdump/extractconfig
      * @return Extraconfig
      */
     public function extraconfig(): Extraconfig

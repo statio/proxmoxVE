@@ -6,7 +6,6 @@
 namespace Proxmox\Api\Nodes\Node;
 
 use Proxmox\Api\Nodes\Node\Scan\Cifs;
-use Proxmox\Api\Nodes\Node\Scan\Glusterfs;
 use Proxmox\Api\Nodes\Node\Scan\Iscsi;
 use Proxmox\Api\Nodes\Node\Scan\Lvm;
 use Proxmox\Api\Nodes\Node\Scan\Lvmthin;
@@ -16,6 +15,7 @@ use Proxmox\Api\Nodes\Node\Scan\Zfs;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Scan\Nvmeof;
 
 /**
  * Class Scan
@@ -41,16 +41,6 @@ class Scan extends PVEPathClassBase
     public function cifs(): Cifs
     {
         return new Cifs($this->getPve(), $this->getPathAdditional());
-    }
-
-    /**
-     * Scan remote GlusterFS server.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/glusterfs
-     * @return Glusterfs
-     */
-    public function glusterfs(): Glusterfs
-    {
-        return new Glusterfs($this->getPve(), $this->getPathAdditional());
     }
 
     /**
@@ -123,4 +113,18 @@ class Scan extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
+
+    /**
+     * List the NVMe over TCP subsystems offered to this node by a discovery controller.
+     *
+     * Path `/nodes/{node}/scan/nvmeof`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/scan/nvmeof
+     * @return Nvmeof
+     */
+    public function nvmeof(): Nvmeof
+    {
+        return new Nvmeof($this->getPve(), $this->getPathAdditional());
+    }
+
 }

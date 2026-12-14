@@ -14,6 +14,7 @@ use Proxmox\Helper\Interfaces\PVEPathClassInterface;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Cluster\Acme\Meta;
 
 /**
  * Class Acme
@@ -43,7 +44,7 @@ class Acme extends PVEPathClassBase implements PVEPathClassInterface
 
     /**
      * ACME plugin index.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/acme/account
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/acme/plugins
      * @return Plugins
      */
     public function plugins(): Plugins
@@ -90,6 +91,20 @@ class Acme extends PVEPathClassBase implements PVEPathClassInterface
     public function get(array $params = []): ?array
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
+    }
+
+
+    /**
+     * Retrieve ACME Directory Meta Information
+     *
+     * Path `/cluster/acme/meta`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/acme/meta
+     * @return Meta
+     */
+    public function meta(): Meta
+    {
+        return new Meta($this->getPve(), $this->getPathAdditional());
     }
 
 }

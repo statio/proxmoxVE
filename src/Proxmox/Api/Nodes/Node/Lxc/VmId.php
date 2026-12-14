@@ -25,6 +25,10 @@ use Proxmox\Api\Nodes\Node\Lxc\VmId\VncWebsocket;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Lxc\VmId\RemoteMigrate;
+use Proxmox\Api\Nodes\Node\Lxc\VmId\Interfaces;
+use Proxmox\Api\Nodes\Node\Lxc\VmId\Mtunnel;
+use Proxmox\Api\Nodes\Node\Lxc\VmId\Mtunnelwebsocket;
 
 /**
  * Class VmId
@@ -232,4 +236,57 @@ class VmId extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->delete($this->getPathAdditional());
     }
+
+    /**
+     * Migrate the container to another cluster. Creates a new migration task. EXPERIMENTAL feature!
+     *
+     * Path `/nodes/{node}/lxc/{vmid}/remote_migrate`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/remote_migrate
+     * @return RemoteMigrate
+     */
+    public function remoteMigrate(): RemoteMigrate
+    {
+        return new RemoteMigrate($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Get IP addresses of the specified container interface.
+     *
+     * Path `/nodes/{node}/lxc/{vmid}/interfaces`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/interfaces
+     * @return Interfaces
+     */
+    public function interfaces(): Interfaces
+    {
+        return new Interfaces($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Migration tunnel endpoint - only for internal use by CT migration.
+     *
+     * Path `/nodes/{node}/lxc/{vmid}/mtunnel`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/mtunnel
+     * @return Mtunnel
+     */
+    public function mtunnel(): Mtunnel
+    {
+        return new Mtunnel($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Migration tunnel endpoint for websocket upgrade - only for internal use by VM migration.
+     *
+     * Path `/nodes/{node}/lxc/{vmid}/mtunnelwebsocket`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/lxc/{vmid}/mtunnelwebsocket
+     * @return Mtunnelwebsocket
+     */
+    public function mtunnelwebsocket(): Mtunnelwebsocket
+    {
+        return new Mtunnelwebsocket($this->getPve(), $this->getPathAdditional());
+    }
+
 }

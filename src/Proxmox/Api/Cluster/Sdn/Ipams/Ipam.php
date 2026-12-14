@@ -8,6 +8,7 @@ namespace Proxmox\Api\Cluster\Sdn\Ipams;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Cluster\Sdn\Ipams\Ipam\Status;
 
 /**
  * Class Ipam
@@ -57,4 +58,18 @@ class Ipam extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->delete($this->getPathAdditional());
     }
+
+    /**
+     * List PVE IPAM Entries
+     *
+     * Path `/cluster/sdn/ipams/{ipam}/status`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/sdn/ipams/{ipam}/status
+     * @return Status
+     */
+    public function status(): Status
+    {
+        return new Status($this->getPve(), $this->getPathAdditional());
+    }
+
 }

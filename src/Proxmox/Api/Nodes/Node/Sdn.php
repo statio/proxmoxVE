@@ -9,6 +9,8 @@ use Proxmox\Api\Nodes\Node\Sdn\Zones;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Sdn\Fabrics;
+use Proxmox\Api\Nodes\Node\Sdn\Vnets;
 
 /**
  * Class Sdn
@@ -46,4 +48,31 @@ class Sdn extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
+
+    /**
+     * Open `/nodes/{node}/sdn/fabrics`.
+     *
+     * Path `/nodes/{node}/sdn/fabrics`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/fabrics
+     * @return Fabrics
+     */
+    public function fabrics(): Fabrics
+    {
+        return new Fabrics($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Open `/nodes/{node}/sdn/vnets`.
+     *
+     * Path `/nodes/{node}/sdn/vnets`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/vnets
+     * @return Vnets
+     */
+    public function vnets(): Vnets
+    {
+        return new Vnets($this->getPve(), $this->getPathAdditional());
+    }
+
 }

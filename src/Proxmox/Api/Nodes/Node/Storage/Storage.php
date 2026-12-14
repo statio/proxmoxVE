@@ -16,6 +16,9 @@ use Proxmox\Api\Nodes\Node\Storage\Storage\Upload;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Storage\Storage\OciRegistryPull;
+use Proxmox\Api\Nodes\Node\Storage\Storage\ImportMetadata;
+use Proxmox\Api\Nodes\Node\Storage\Storage\Identity;
 
 /**
  * Class Storage
@@ -121,4 +124,44 @@ class Storage extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
+
+    /**
+     * Pull an OCI image from a registry.
+     *
+     * Path `/nodes/{node}/storage/{storage}/oci-registry-pull`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/oci-registry-pull
+     * @return OciRegistryPull
+     */
+    public function ociRegistryPull(): OciRegistryPull
+    {
+        return new OciRegistryPull($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Get the base parameters for creating a guest which imports data from a foreign importable guest, like an ESXi VM
+     *
+     * Path `/nodes/{node}/storage/{storage}/import-metadata`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/import-metadata
+     * @return ImportMetadata
+     */
+    public function importMetadata(): ImportMetadata
+    {
+        return new ImportMetadata($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Return identity information for this storage instance.
+     *
+     * Path `/nodes/{node}/storage/{storage}/identity`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/storage/{storage}/identity
+     * @return Identity
+     */
+    public function identity(): Identity
+    {
+        return new Identity($this->getPve(), $this->getPathAdditional());
+    }
+
 }

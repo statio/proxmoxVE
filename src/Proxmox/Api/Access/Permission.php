@@ -24,7 +24,7 @@ class Permission extends PVEPathClassBase implements PVEPathEndpointInterface
      */
     public function __construct(PVE|API $pve, string $parentAdditional)
     {
-        parent::__construct($pve, $parentAdditional . 'permission/');
+        parent::__construct($pve, $parentAdditional . 'permissions/');
     }
 
     /**

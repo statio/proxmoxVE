@@ -60,4 +60,66 @@ class Pools extends PVEPathClassBase implements PVEPathEndpointInterface
     {
         return $this->getPve()->getApi()->post($this->getPathAdditional(), $params);
     }
+
+    /**
+     * Delete pool.
+     *
+     * HTTP DELETE `/pools`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/pools
+     * Permissions:
+     * You can only delete empty pools (no members).
+     * Check: `["perm", "/pool/{poolid}", ["Pool.Allocate"]]`
+     * API tokens allowed: `1`
+     * Protected: `1`
+     * @param array $params Request parameters. Path parameters come from the method chain.
+     * - `poolid` (string, required) format `pve-poolid`; typetext `<string>`
+     * @return array|null Decoded JSON data, or null on failure when throw-on-error is off.
+     * Return data:
+     * - type: `null`
+     */
+    public function delete(array $params = []): ?array
+    {
+        return $this->getPve()->getApi()->delete($this->getPathAdditional(), $params);
+    }
+
+    /**
+     * Update pool.
+     *
+     * HTTP PUT `/pools`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/pools
+     * Permissions:
+     * You also need the right to modify permissions on any object you add/delete.
+     * Check: `["perm", "/pool/{poolid}", ["Pool.Allocate"]]`
+     * API tokens allowed: `1`
+     * Protected: `1`
+     * @param array $params Request parameters. Path parameters come from the method chain.
+     * - `allow-move` (boolean, optional) default `0`; typetext `<boolean>`
+     *   Allow adding a guest even if already in another pool. The guest will be removed from
+     *   its current pool and added to this one.
+     * - `comment` (string, optional) typetext `<string>`
+     * - `delete` (boolean, optional) default `0`; typetext `<boolean>`
+     *   Remove the passed VMIDs, storage IDs and/or network resources instead of adding
+     *   them.
+     * - `network` (string, optional) format `pve-pool-network-list`; typetext `vnet/<zone>/<vnet>[/<tag>|/*]`
+     *   List of network resources to add or remove from this pool. 'vnet/<zone>/<vnet>'
+     *   allows network devices on the VNet without VLAN tag or trunks, a trailing '/<tag>'
+     *   allows that VLAN tag, and '/*' allows the VNet with or without any VLAN tag. This
+     *   only controls the network device configuration, a device without VLAN tag can still
+     *   carry tagged guest traffic on a VLAN-aware VNet.
+     * - `poolid` (string, required) format `pve-poolid`; typetext `<string>`
+     * - `storage` (string, optional) format `pve-storage-id-list`; typetext `<string>`
+     *   List of storage IDs to add or remove from this pool.
+     * - `vms` (string, optional) format `pve-vmid-list`; typetext `<string>`
+     *   List of guest VMIDs to add or remove from this pool.
+     * @return array|null Decoded JSON data, or null on failure when throw-on-error is off.
+     * Return data:
+     * - type: `null`
+     */
+    public function put(array $params = []): ?array
+    {
+        return $this->getPve()->getApi()->put($this->getPathAdditional(), $params);
+    }
+
 }

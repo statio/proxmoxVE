@@ -30,6 +30,10 @@ use Proxmox\Api\Nodes\Node\Qemu\VmId\VncWebsocket;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Qemu\VmId\RemoteMigrate;
+use Proxmox\Api\Nodes\Node\Qemu\VmId\Mtunnel;
+use Proxmox\Api\Nodes\Node\Qemu\VmId\Mtunnelwebsocket;
+use Proxmox\Api\Nodes\Node\Qemu\VmId\DbusVmstate;
 
 /**
  * Class VmId
@@ -287,4 +291,57 @@ class VmId extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->delete($this->getPathAdditional(), $params);
     }
+
+    /**
+     * Migrate virtual machine to a remote cluster. Creates a new migration task. EXPERIMENTAL feature!
+     *
+     * Path `/nodes/{node}/qemu/{vmid}/remote_migrate`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/remote_migrate
+     * @return RemoteMigrate
+     */
+    public function remoteMigrate(): RemoteMigrate
+    {
+        return new RemoteMigrate($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Migration tunnel endpoint - only for internal use by VM migration.
+     *
+     * Path `/nodes/{node}/qemu/{vmid}/mtunnel`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/mtunnel
+     * @return Mtunnel
+     */
+    public function mtunnel(): Mtunnel
+    {
+        return new Mtunnel($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Migration tunnel endpoint for websocket upgrade - only for internal use by VM migration.
+     *
+     * Path `/nodes/{node}/qemu/{vmid}/mtunnelwebsocket`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/mtunnelwebsocket
+     * @return Mtunnelwebsocket
+     */
+    public function mtunnelwebsocket(): Mtunnelwebsocket
+    {
+        return new Mtunnelwebsocket($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Control the dbus-vmstate helper for a given running VM.
+     *
+     * Path `/nodes/{node}/qemu/{vmid}/dbus-vmstate`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/dbus-vmstate
+     * @return DbusVmstate
+     */
+    public function dbusVmstate(): DbusVmstate
+    {
+        return new DbusVmstate($this->getPve(), $this->getPathAdditional());
+    }
+
 }

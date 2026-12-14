@@ -9,6 +9,8 @@ use Proxmox\Api\Nodes\Node\Sdn\Zones\Zone\Content;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Sdn\Zones\Zone\Bridges;
+use Proxmox\Api\Nodes\Node\Sdn\Zones\Zone\IpVrf;
 
 /**
  * Class Zone
@@ -45,4 +47,31 @@ class Zone extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
+
+    /**
+     * Get a list of all bridges (vnets) that are part of a zone, as well as the ports that are members of that bridge.
+     *
+     * Path `/nodes/{node}/sdn/zones/{zone}/bridges`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/zones/{zone}/bridges
+     * @return Bridges
+     */
+    public function bridges(): Bridges
+    {
+        return new Bridges($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Get the IP VRF of an EVPN zone.
+     *
+     * Path `/nodes/{node}/sdn/zones/{zone}/ip-vrf`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/sdn/zones/{zone}/ip-vrf
+     * @return IpVrf
+     */
+    public function ipVrf(): IpVrf
+    {
+        return new IpVrf($this->getPve(), $this->getPathAdditional());
+    }
+
 }

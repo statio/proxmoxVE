@@ -1,0 +1,149 @@
+<?php
+
+namespace Proxmox\Api\Cluster\Qemu;
+
+use Proxmox\Helper\PVEPathClassBase;
+use Proxmox\PVE;
+use Proxmox\API;
+use Proxmox\Api\Cluster\Qemu\CustomCpuModels\Cputype;
+
+/**
+ * Class CustomCpuModels
+ * @package Proxmox\Api\Cluster\Qemu
+ */
+class CustomCpuModels extends PVEPathClassBase
+{
+    /**
+     * @param PVE|API $pve
+     * @param string $parentAdditional
+     */
+    public function __construct(PVE|API $pve, string $parentAdditional)
+    {
+        parent::__construct($pve, $parentAdditional . 'custom-cpu-models/');
+    }
+
+    /**
+     * Delete a custom CPU model definition.
+     *
+     * Path `/cluster/qemu/custom-cpu-models/{cputype}`
+     *
+     * @param string $cputype Path parameter `{cputype}`.
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/custom-cpu-models/{cputype}
+     * @return Cputype
+     */
+    public function cputype(string $cputype): Cputype
+    {
+        return new Cputype($this->getPve(), $this->getPathAdditional() . $cputype . '/');
+    }
+
+    /**
+     * List all custom CPU model definitions visible to the user.
+     *
+     * HTTP GET `/cluster/qemu/custom-cpu-models`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/custom-cpu-models
+     * Permissions:
+     * Only lists entries where the user has 'Mapping.Modify', 'Mapping.Use' or 'Mapping.Audit'
+     * permissions on '/mapping/cpu/<name>'.
+     * User: `all`
+     * API tokens allowed: `1`
+     * The API definition declares no parameters beyond the path.
+     * @return array|null Decoded JSON data, or null on failure when throw-on-error is off.
+     * Return data:
+     * - type: `array`
+     * - items:
+     *   - type: `object`
+     *   - properties:
+     *     - `cputype` (string, optional) default `"kvm64"`
+     *       Emulated CPU type. Can be default or custom name (custom model names must be
+     *       prefixed with 'custom-').
+     *     - `digest` (string, optional)
+     *       Prevent changes if current configuration file has a different digest. This can be
+     *       used to prevent concurrent modifications.
+     *     - `flags` (string, optional) pattern `(?^u:(?^u:([+-])([a-zA-Z0-9\-_\.]+))(;(?^u:([+-])([a-zA-Z0-9\-_\.]+)))*)`
+     *       List of additional CPU flags separated by ';'. Use '+FLAG' to enable, '-FLAG' to
+     *       disable a flag. There is a special 'nested-virt' shorthand which controls nested
+     *       virtualization for the current CPU ('svm' for AMD and 'vmx' for Intel). Custom CPU
+     *       models can specify any flag supported by QEMU/KVM, VM-specific flags must be from
+     *       the following set for security reasons: aes, amd-no-ssb, amd-ssbd, hv-evmcs, hv-
+     *       tlbflush, ibpb, md-clear, nested-virt, pcid, pdpe1gb, spec-ctrl, ssbd, virt-ssbd
+     *     - `guest-phys-bits` (integer, optional) minimum 32; maximum 64
+     *       Number of physical address bits available to the guest.
+     *     - `hidden` (boolean, optional) default `0`
+     *       Do not identify as a KVM virtual machine. Only affects vCPUs with x86-64
+     *       architecture.
+     *     - `hv-vendor-id` (string, optional) pattern `(?^u:[a-zA-Z0-9]{1,12})`
+     *       The Hyper-V vendor ID. Some drivers or programs inside Windows guests need a
+     *       specific ID.
+     *     - `level` (integer, optional) minimum 0; maximum 4294967295
+     *       Maximum input value for the basic CPUID leaves the guest can query - that is the
+     *       vendor (leaf 0), family/model/stepping and feature bits (leaf 1), cache and topology
+     *       info (leaves 4 and B), and so on. Higher-numbered leaves are hidden. Setting '30' is
+     *       a common workaround for Hyper-V boot failures on Windows guests running on recent
+     *       Intel hosts. Only applies when the vCPU architecture is x86_64.
+     *     - `phys-bits` (string, optional) format `pve-phys-bits`
+     *       The physical memory address bits that are reported to the guest OS. Should be
+     *       smaller or equal to the host's. Set to 'host' to use value from host CPU, but note
+     *       that doing so will break live migration to CPUs with other values.
+     *     - `reported-model` (string, optional) default `"kvm64"`; enum `486`, `a64fx`, `athlon`, `Broadwell`, `Broadwell-IBRS`, `Broadwell-noTSX`, `Broadwell-noTSX-IBRS`, `Cascadelake-Server`, `Cascadelake-Server-noTSX`, `Cascadelake-Server-v2`, `Cascadelake-Server-v4`, `Cascadelake-Server-v5`, `Cascadelake-Server-v6`, `Cascadelake-Server-v7`, `ClearwaterForest`, `ClearwaterForest-v2`, `ClearwaterForest-v3`, `ClearwaterForest-v4`, `Conroe`, `Cooperlake`, `Cooperlake-v2`, `core2duo`, `coreduo`, `cortex-a35`, `cortex-a53`, `cortex-a55`, `cortex-a57`, `cortex-a710`, `cortex-a72`, `cortex-a76`, `cortex-a78ae`, `DiamondRapids`, `DiamondRapids-v2`, `EPYC`, `EPYC-Genoa`, `EPYC-Genoa-v2`, `EPYC-Genoa-v3`, `EPYC-IBPB`, `EPYC-Milan`, `EPYC-Milan-v2`, `EPYC-Milan-v3`, `EPYC-Milan-v4`, `EPYC-Rome`, `EPYC-Rome-v2`, `EPYC-Rome-v3`, `EPYC-Rome-v4`, `EPYC-Rome-v5`, `EPYC-Turin`, `EPYC-Turin-v2`, `EPYC-v3`, `EPYC-v4`, `EPYC-v5`, `GraniteRapids`, `GraniteRapids-v2`, `GraniteRapids-v3`, `GraniteRapids-v4`, `GraniteRapids-v5`, `GraniteRapids-v6`, `GraniteRapids-v7`, `Haswell`, `Haswell-IBRS`, `Haswell-noTSX`, `Haswell-noTSX-IBRS`, `host`, `Icelake-Client`, `Icelake-Client-noTSX`, `Icelake-Server`, `Icelake-Server-noTSX`, `Icelake-Server-v3`, `Icelake-Server-v4`, `Icelake-Server-v5`, `Icelake-Server-v6`, `Icelake-Server-v7`, `Icelake-Server-v8`, `Icelake-Server-v9`, `IvyBridge`, `IvyBridge-IBRS`, `KnightsMill`, `kvm32`, `kvm64`, `max`, `Nehalem`, `Nehalem-IBRS`, `neoverse-n1`, `neoverse-n2`, `neoverse-v1`, `Opteron_G1`, `Opteron_G2`, `Opteron_G3`, `Opteron_G4`, `Opteron_G5`, `Penryn`, `pentium`, `pentium2`, `pentium3`, `phenom`, `qemu32`, `qemu64`, `SandyBridge`, `SandyBridge-IBRS`, `SapphireRapids`, `SapphireRapids-v2`, `SapphireRapids-v3`, `SapphireRapids-v4`, `SapphireRapids-v5`, `SapphireRapids-v6`, `SapphireRapids-v7`, `SapphireRapids-v8`, `SierraForest`, `SierraForest-v2`, `SierraForest-v3`, `SierraForest-v4`, `SierraForest-v5`, `SierraForest-v6`, `Skylake-Client`, `Skylake-Client-IBRS`, `Skylake-Client-noTSX-IBRS`, `Skylake-Client-v4`, `Skylake-Server`, `Skylake-Server-IBRS`, `Skylake-Server-noTSX-IBRS`, `Skylake-Server-v4`, `Skylake-Server-v5`, `Skylake-Server-v6`, `Westmere`, `Westmere-IBRS`
+     *       CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model.
+     *       Only valid for custom CPU model definitions, default models will always report
+     *       themselves to the guest OS.
+     */
+    public function get(): ?array
+    {
+        return $this->getPve()->getApi()->get($this->getPathAdditional());
+    }
+
+    /**
+     * Add a custom CPU model definition.
+     *
+     * HTTP POST `/cluster/qemu/custom-cpu-models`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/qemu/custom-cpu-models
+     * Permissions:
+     * Check: `["perm", "/mapping/cpu", ["Mapping.Modify"]]`
+     * API tokens allowed: `1`
+     * Protected: `1`
+     * @param array $params Request parameters. Path parameters come from the method chain.
+     * - `cputype` (string, required) format `pve-configid`; typetext `<string>`
+     *   Name for the custom CPU model. The 'custom-' prefix is optional.
+     * - `flags` (string, optional) pattern `(?^u:(?^u:([+-])([a-zA-Z0-9\-_\.]+))(;(?^u:([+-])([a-zA-Z0-9\-_\.]+)))*)`
+     *   List of additional CPU flags separated by ';'. Use '+FLAG' to enable, '-FLAG' to
+     *   disable a flag. There is a special 'nested-virt' shorthand which controls nested
+     *   virtualization for the current CPU ('svm' for AMD and 'vmx' for Intel). Custom CPU
+     *   models can specify any flag supported by QEMU/KVM, VM-specific flags must be from
+     *   the following set for security reasons: aes, amd-no-ssb, amd-ssbd, hv-evmcs, hv-
+     *   tlbflush, ibpb, md-clear, nested-virt, pcid, pdpe1gb, spec-ctrl, ssbd, virt-ssbd
+     * - `guest-phys-bits` (integer, optional) typetext `<integer> (32 - 64)`; minimum 32; maximum 64
+     *   Number of physical address bits available to the guest.
+     * - `hidden` (boolean, optional) default `0`; typetext `<boolean>`
+     *   Do not identify as a KVM virtual machine. Only affects vCPUs with x86-64
+     *   architecture.
+     * - `hv-vendor-id` (string, optional) pattern `(?^u:[a-zA-Z0-9]{1,12})`
+     *   The Hyper-V vendor ID. Some drivers or programs inside Windows guests need a
+     *   specific ID.
+     * - `level` (integer, optional) typetext `<integer> (0 - 4294967295)`; minimum 0; maximum 4294967295
+     *   Maximum input value for the basic CPUID leaves the guest can query - that is the
+     *   vendor (leaf 0), family/model/stepping and feature bits (leaf 1), cache and topology
+     *   info (leaves 4 and B), and so on. Higher-numbered leaves are hidden. Setting '30' is
+     *   a common workaround for Hyper-V boot failures on Windows guests running on recent
+     *   Intel hosts. Only applies when the vCPU architecture is x86_64.
+     * - `phys-bits` (string, optional) format `pve-phys-bits`; typetext `<8-64|host>`
+     *   The physical memory address bits that are reported to the guest OS. Should be
+     *   smaller or equal to the host's. Set to 'host' to use value from host CPU, but note
+     *   that doing so will break live migration to CPUs with other values.
+     * - `reported-model` (string, required) default `"kvm64"`; enum `486`, `a64fx`, `athlon`, `Broadwell`, `Broadwell-IBRS`, `Broadwell-noTSX`, `Broadwell-noTSX-IBRS`, `Cascadelake-Server`, `Cascadelake-Server-noTSX`, `Cascadelake-Server-v2`, `Cascadelake-Server-v4`, `Cascadelake-Server-v5`, `Cascadelake-Server-v6`, `Cascadelake-Server-v7`, `ClearwaterForest`, `ClearwaterForest-v2`, `ClearwaterForest-v3`, `ClearwaterForest-v4`, `Conroe`, `Cooperlake`, `Cooperlake-v2`, `core2duo`, `coreduo`, `cortex-a35`, `cortex-a53`, `cortex-a55`, `cortex-a57`, `cortex-a710`, `cortex-a72`, `cortex-a76`, `cortex-a78ae`, `DiamondRapids`, `DiamondRapids-v2`, `EPYC`, `EPYC-Genoa`, `EPYC-Genoa-v2`, `EPYC-Genoa-v3`, `EPYC-IBPB`, `EPYC-Milan`, `EPYC-Milan-v2`, `EPYC-Milan-v3`, `EPYC-Milan-v4`, `EPYC-Rome`, `EPYC-Rome-v2`, `EPYC-Rome-v3`, `EPYC-Rome-v4`, `EPYC-Rome-v5`, `EPYC-Turin`, `EPYC-Turin-v2`, `EPYC-v3`, `EPYC-v4`, `EPYC-v5`, `GraniteRapids`, `GraniteRapids-v2`, `GraniteRapids-v3`, `GraniteRapids-v4`, `GraniteRapids-v5`, `GraniteRapids-v6`, `GraniteRapids-v7`, `Haswell`, `Haswell-IBRS`, `Haswell-noTSX`, `Haswell-noTSX-IBRS`, `host`, `Icelake-Client`, `Icelake-Client-noTSX`, `Icelake-Server`, `Icelake-Server-noTSX`, `Icelake-Server-v3`, `Icelake-Server-v4`, `Icelake-Server-v5`, `Icelake-Server-v6`, `Icelake-Server-v7`, `Icelake-Server-v8`, `Icelake-Server-v9`, `IvyBridge`, `IvyBridge-IBRS`, `KnightsMill`, `kvm32`, `kvm64`, `max`, `Nehalem`, `Nehalem-IBRS`, `neoverse-n1`, `neoverse-n2`, `neoverse-v1`, `Opteron_G1`, `Opteron_G2`, `Opteron_G3`, `Opteron_G4`, `Opteron_G5`, `Penryn`, `pentium`, `pentium2`, `pentium3`, `phenom`, `qemu32`, `qemu64`, `SandyBridge`, `SandyBridge-IBRS`, `SapphireRapids`, `SapphireRapids-v2`, `SapphireRapids-v3`, `SapphireRapids-v4`, `SapphireRapids-v5`, `SapphireRapids-v6`, `SapphireRapids-v7`, `SapphireRapids-v8`, `SierraForest`, `SierraForest-v2`, `SierraForest-v3`, `SierraForest-v4`, `SierraForest-v5`, `SierraForest-v6`, `Skylake-Client`, `Skylake-Client-IBRS`, `Skylake-Client-noTSX-IBRS`, `Skylake-Client-v4`, `Skylake-Server`, `Skylake-Server-IBRS`, `Skylake-Server-noTSX-IBRS`, `Skylake-Server-v4`, `Skylake-Server-v5`, `Skylake-Server-v6`, `Westmere`, `Westmere-IBRS`
+     *   CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model.
+     *   Only valid for custom CPU model definitions, default models will always report
+     *   themselves to the guest OS.
+     * @return array|null Decoded JSON data, or null on failure when throw-on-error is off.
+     * Return data:
+     * - type: `null`
+     */
+    public function post(array $params = []): ?array
+    {
+        return $this->getPve()->getApi()->post($this->getPathAdditional(), $params);
+    }
+
+}

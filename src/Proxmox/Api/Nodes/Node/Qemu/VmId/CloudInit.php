@@ -37,7 +37,7 @@ class CloudInit extends PVEPathClassBase
     }
 
     /**
-     * Get the virtual machine configuration with pending configuration changes applied. Set the 'current' parameter to get the current configuration instead.
+     * Get the cloudinit configuration with both current and pending values.
      * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/cloudinit
      * @param array $params
      * @return array|null
@@ -48,18 +48,7 @@ class CloudInit extends PVEPathClassBase
     }
 
     /**
-     * Set virtual machine options (asynchrounous API).
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/cloudinit
-     * @param array $params
-     * @return array|null
-     */
-    public function post(array $params = []): ?array
-    {
-        return $this->getPve()->getApi()->post($this->getPathAdditional(), $params);
-    }
-
-    /**
-     * Set virtual machine options (synchrounous API) - You should consider using the POST method instead for any actions involving hotplug or storage allocation.
+     * Regenerate and change cloudinit config drive.
      * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/cloudinit
      * @param array $params
      * @return array|null

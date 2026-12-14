@@ -11,6 +11,7 @@ use Proxmox\Api\Cluster\Ha\Status;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Cluster\Ha\Rules;
 
 /**
  * Class Ha
@@ -67,6 +68,20 @@ class Ha extends PVEPathClassBase
     public function get(array $params = []): ?array
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
+    }
+
+
+    /**
+     * Get HA rules.
+     *
+     * Path `/cluster/ha/rules`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/ha/rules
+     * @return Rules
+     */
+    public function rules(): Rules
+    {
+        return new Rules($this->getPve(), $this->getPathAdditional());
     }
 
 }

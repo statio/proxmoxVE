@@ -9,6 +9,7 @@ use Proxmox\Api\Cluster\Metrics\Server;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Cluster\Metrics\Export;
 
 /**
  * Class Metrics
@@ -45,6 +46,20 @@ class Metrics extends PVEPathClassBase
     public function get(array $params = []): ?array
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
+    }
+
+
+    /**
+     * Retrieve metrics of the cluster.
+     *
+     * Path `/cluster/metrics/export`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/cluster/metrics/export
+     * @return Export
+     */
+    public function export(): Export
+    {
+        return new Export($this->getPve(), $this->getPathAdditional());
     }
 
 }

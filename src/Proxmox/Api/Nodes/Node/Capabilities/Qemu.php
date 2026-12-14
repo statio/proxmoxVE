@@ -10,6 +10,8 @@ use Proxmox\Api\Nodes\Node\Capabilities\Qemu\Machines;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Nodes\Node\Capabilities\Qemu\CpuFlags;
+use Proxmox\Api\Nodes\Node\Capabilities\Qemu\Migration;
 
 /**
  * Class Qemu
@@ -57,4 +59,31 @@ class Qemu extends PVEPathClassBase
     {
         return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
+
+    /**
+     * List of available VM-specific CPU flags. Returns an empty list for 'aarch64' as no VM-specific flags are defined for it yet.
+     *
+     * Path `/nodes/{node}/capabilities/qemu/cpu-flags`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/capabilities/qemu/cpu-flags
+     * @return CpuFlags
+     */
+    public function cpuFlags(): CpuFlags
+    {
+        return new CpuFlags($this->getPve(), $this->getPathAdditional());
+    }
+
+    /**
+     * Get node-specific QEMU migration capabilities of the node. Requires the 'Sys.Audit' permission on '/nodes/<node>'.
+     *
+     * Path `/nodes/{node}/capabilities/qemu/migration`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/capabilities/qemu/migration
+     * @return Migration
+     */
+    public function migration(): Migration
+    {
+        return new Migration($this->getPve(), $this->getPathAdditional());
+    }
+
 }

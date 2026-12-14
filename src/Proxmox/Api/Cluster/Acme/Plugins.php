@@ -24,7 +24,7 @@ class Plugins extends PVEPathClassBase implements PVEPathClassInterface
      */
     public function __construct(PVE|API $pve, string $parentAdditional)
     {
-        parent::__construct($pve, $parentAdditional . 'account/');
+        parent::__construct($pve, $parentAdditional . 'plugins/');
     }
 
     /**
@@ -40,7 +40,7 @@ class Plugins extends PVEPathClassBase implements PVEPathClassInterface
 
     /**
      * ACME plugin index.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/acme/account
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/acme/plugins
      * @param array $params
      * @return array|null
      */
@@ -51,7 +51,7 @@ class Plugins extends PVEPathClassBase implements PVEPathClassInterface
 
     /**
      * Add ACME plugin configuration.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/acme/account
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/acme/plugins
      * @param array $params
      * @return array|null
      */

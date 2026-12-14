@@ -31,8 +31,8 @@ class State extends PVEPathClassBase
      * @param array $params
      * @return array|null
      */
-    public function post(array $params = []): ?array
+    public function get(array $params = []): ?array
     {
-        return $this->getPve()->getApi()->post($this->getPathAdditional(), $params);
+        return $this->getPve()->getApi()->get($this->getPathAdditional(), $params);
     }
 }

@@ -11,6 +11,7 @@ use Proxmox\Helper\Interfaces\PVEPathEndpointInterface;
 use Proxmox\Helper\PVEPathClassBase;
 use Proxmox\PVE;
 use Proxmox\API;
+use Proxmox\Api\Access\Users\UserId\UnlockTfa;
 
 /**
  * Class UserId
@@ -79,6 +80,20 @@ class UserId extends PVEPathClassBase implements PVEPathEndpointInterface
     public function delete(): ?array
     {
         return $this->getPve()->getApi()->delete($this->getPathAdditional());
+    }
+
+
+    /**
+     * Unlock a user's TFA authentication.
+     *
+     * Path `/access/users/{userid}/unlock-tfa`
+     *
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/access/users/{userid}/unlock-tfa
+     * @return UnlockTfa
+     */
+    public function unlockTfa(): UnlockTfa
+    {
+        return new UnlockTfa($this->getPve(), $this->getPathAdditional());
     }
 
 }
