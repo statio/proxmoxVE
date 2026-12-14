@@ -43,7 +43,7 @@ class Acme extends PVEPathClassBase implements PVEPathClassInterface
 
     /**
      * ACME plugin index.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/acme/account
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/index.html#/cluster/acme/plugins
      * @return Plugins
      */
     public function plugins(): Plugins
