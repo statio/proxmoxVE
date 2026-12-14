@@ -22,7 +22,7 @@ class ScheduleNow extends PVEPathClassBase
      */
     public function __construct(PVE|API $pve, string $parentAdditional)
     {
-        parent::__construct($pve, $parentAdditional . 'log/');
+        parent::__construct($pve, $parentAdditional . 'schedule_now/');
     }
 
     /**
