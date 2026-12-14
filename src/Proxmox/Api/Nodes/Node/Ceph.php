@@ -5,8 +5,6 @@
 
 namespace Proxmox\Api\Nodes\Node;
 
-use Proxmox\Api\Nodes\Node\Ceph\Config;
-use Proxmox\Api\Nodes\Node\Ceph\ConfigDb;
 use Proxmox\Api\Nodes\Node\Ceph\Crush;
 use Proxmox\Api\Nodes\Node\Ceph\Fs;
 use Proxmox\Api\Nodes\Node\Ceph\Init;
@@ -99,26 +97,6 @@ class Ceph extends PVEPathClassBase
     public function pools(): Pools
     {
         return new Pools($this->getPve(), $this->getPathAdditional());
-    }
-
-    /**
-     * Get Ceph configuration.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/config
-     * @return Config
-     */
-    public function config(): Config
-    {
-        return new Config($this->getPve(), $this->getPathAdditional());
-    }
-
-    /**
-     * Get Ceph configuration database.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pools
-     * @return ConfigDb
-     */
-    public function configDb(): ConfigDb
-    {
-        return new ConfigDb($this->getPve(), $this->getPathAdditional());
     }
 
     /**
