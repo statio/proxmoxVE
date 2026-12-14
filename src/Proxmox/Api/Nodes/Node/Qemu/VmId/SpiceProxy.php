@@ -22,12 +22,12 @@ class SpiceProxy extends PVEPathClassBase
      */
     public function __construct(PVE|API $pve, string $parentAdditional)
     {
-        parent::__construct($pve, $parentAdditional . 'spiceProxy/');
+        parent::__construct($pve, $parentAdditional . 'spiceproxy/');
     }
 
     /**
-     * Returns a SPICE configuration to connect to the CT.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/spiceProxy
+     * Returns a SPICE configuration to connect to the VM.
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/qemu/{vmid}/spiceproxy
      * @param array $params
      * @return array|null
      */
