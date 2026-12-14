@@ -22,12 +22,12 @@ class Extraconfig extends PVEPathClassBase
      */
     public function __construct(PVE|API $pve, string $parentAdditional)
     {
-        parent::__construct($pve, $parentAdditional . 'extraconfig/');
+        parent::__construct($pve, $parentAdditional . 'extractconfig/');
     }
 
     /**
      * Extract configuration from vzdump backup archive.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/disks/extraconfig
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/vzdump/extractconfig
      * @param array $params
      * @return array|null
      */
