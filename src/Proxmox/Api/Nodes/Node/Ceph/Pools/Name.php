@@ -23,7 +23,7 @@ class Name extends PVEPathClassBase
 
     /**
      * List pool settings.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pools/{name}
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool/{name}
      * @param array $params
      * @return array|null
      */
@@ -34,7 +34,7 @@ class Name extends PVEPathClassBase
 
     /**
      * Change POOL settings
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pools/{name}
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool/{name}
      * @param array $params
      * @return array|null
      */
@@ -45,7 +45,7 @@ class Name extends PVEPathClassBase
 
     /**
      * Destroy pool
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pools/{name}
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool/{name}
      * @return array|null
      */
     public function delete(): ?array

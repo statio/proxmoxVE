@@ -92,8 +92,8 @@ class Ceph extends PVEPathClassBase
     }
 
     /**
-     * List all pools.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pools
+     * List all pools and their settings (which are settable by the POST/PUT endpoints).
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool
      * @return Pools
      */
     public function pools(): Pools

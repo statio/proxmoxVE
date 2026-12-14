@@ -23,12 +23,12 @@ class Pools extends PVEPathClassBase
      */
     public function __construct(PVE|API $pve, string $parentAdditional)
     {
-        parent::__construct($pve, $parentAdditional . 'pools/');
+        parent::__construct($pve, $parentAdditional . 'pool/');
     }
 
     /**
-     * Get Ceph osd list/tree.
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pools
+     * List all pools and their settings (which are settable by the POST/PUT endpoints).
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool
      * @param array $params
      * @return array|null
      */
@@ -38,8 +38,8 @@ class Pools extends PVEPathClassBase
     }
 
     /**
-     * Create OSD
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pools
+     * Create Ceph pool
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool
      * @param array $params
      * @return array|null
      */
@@ -49,8 +49,8 @@ class Pools extends PVEPathClassBase
     }
 
     /**
-     * Destroy OSD
-     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pools/{name}
+     * Pool index.
+     * @link https://pve.proxmox.com/pve-docs/api-viewer/#/nodes/{node}/ceph/pool/{name}
      * @param string $name
      * @return Name
      */
